@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Wilfredo Carrillo</title>
+  <style>
+    :root {
+      --teal: #1b7883;
+      --text: #111111;
+      --muted: #444444;
+      --border: #111111;
+      --bg-page: #eef1f4;
+      --bg-paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: "Calibri", "Carlito", "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+
+    /* Barra superior sutil en una sola fila (no se imprime) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1f2937;
+      color: #fff;
+      padding: 6px 14px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      font-size: 12px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-width: 0;
+    }
+
+    .toolbar-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(27, 120, 131, 0.85);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #155f68; }
+    .btn-secondary { background: #374151; color: #fff; }
+    .btn-secondary:hover { background: #4b5563; }
+    .btn-toggle-all {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-toggle-all:hover {
+      background: #374151;
+      color: #fff;
+    }
+    .btn-toggle-all.is-active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+
+    /* Hoja Carta */
+    .page-wrapper {
+      padding: 24px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cv-sheet {
+      width: 215.9mm;
+      min-height: 279.4mm;
+      background: var(--bg-paper);
+      padding: 18mm 20mm 20mm 20mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 60px 20px;
+      color: #4b5563;
+      font-size: 11pt;
+    }
+
+    .state-box.error {
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    /* Encabezado */
+    .cv-header {
+      text-align: center;
+      border-bottom: 1.8pt solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .cv-name .first { color: #000000; }
+    .cv-name .last { color: var(--teal); }
+
+    .cv-title {
+      margin: 2px 0 0;
+      font-size: 12.5pt;
+      font-weight: 400;
+      color: #111111;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Bloque Foto + Contacto */
+    .top-profile-grid {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding: 4px 24px 14px 24px;
+    }
+
+    .photo-box {
+      width: 112px;
+      height: 150px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 10.5pt;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+    }
+
+    /* Secciones (separadas por espacio invisible, sin línea ploma) */
+    .cv-section {
+      margin-top: 22px;
+      padding-top: 10px;
+      scroll-margin-top: 52px;
+    }
+
+    .section-heading {
+      margin: 0 0 8px 0;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      border-bottom: 1.5pt solid var(--border);
+      padding-bottom: 2px;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-toggle-section {
+      background: #eef6f7;
+      color: var(--teal);
+      border: 1px solid #b8dce0;
+      border-radius: 4px;
+      padding: 2px 10px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-section:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .section-collapsible.is-collapsed {
+      display: none;
+    }
+
+    .profile-paragraph {
+      margin: 0 0 9px 0;
+      text-align: justify;
+    }
+
+    /* Experiencia y listas */
+    .entry-block {
+      margin-bottom: 11px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .entry-role-item {
+      margin-bottom: 8px;
+    }
+
+    .entry-role-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-org {
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      margin: 0 0 2px 0;
+      font-size: 10.5pt;
+    }
+
+    .group-subtitle {
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      margin: 20px 0 6px 0;
+      font-size: 10.5pt;
+      color: #111111;
+    }
+
+    .entry-role-line {
+      margin: 1px 0 4px 18px;
+      font-size: 10.5pt;
+    }
+
+    .entry-role { font-weight: 700; text-decoration: underline; }
+    .entry-dates { font-weight: 400; }
+
+    .sub-heading {
+      font-weight: 700;
+      margin: 6px 0 3px 18px;
+      font-size: 10.5pt;
+    }
+
+    ul.cv-bullets {
+      margin: 2px 0 6px 0;
+      padding-left: 38px;
+      list-style-type: disc;
+    }
+
+    ul.cv-bullets.level-1 { padding-left: 22px; }
+
+    ul.cv-bullets li {
+      margin-bottom: 5px;
+      text-align: left;
+    }
+
+    .bullet-title { font-weight: 700; }
+    .bullet-inline-meta { font-weight: 400; text-decoration: none; }
+    .bullet-subline { display: block; margin-top: 1px; }
+
+    /* Ícono PDF junto a DATO1 / DATO2 */
+    .pdf-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-left: 6px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      text-decoration: none !important;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: none;
+      line-height: 1.25;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+
+    .pdf-icon-link:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .pdf-icon-link svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Habilidades en una sola columna */
+    .skills-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 10px;
+      scroll-margin-top: 52px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .skills-stack ul.cv-bullets { padding-left: 22px; }
+
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .pdf-icon-link, .btn-toggle-section { display: none !important; }
+      .page-wrapper { padding: 0; }
+      .cv-sheet {
+        width: 100%;
+        min-height: auto;
+        box-shadow: none;
+        padding: 0;
+      }
+      @page { size: letter; margin: 16mm 18mm 18mm 18mm; }
+    }
+
+    @media (max-width: 820px) {
+      .cv-sheet { width: 100%; padding: 18px 16px; }
+      .top-profile-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 4px 0 12px 0;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <nav id="sectionNav" class="toolbar-nav" aria-label="Navegación por secciones"></nav>
+    <div class="toolbar-actions">
+      <button type="button" id="btnVerTodo" class="btn btn-toggle-all" onclick="toggleVerTodo()" title="Mostrar u ocultar registros anteriores al año 2000 y desplegar cursos/seminarios">Ver todo</button>
+      <button class="btn btn-secondary" onclick="cargarDesdeSheet(true)" title="Actualizar datos desde Google Sheets">↻ Actualizar</button>
+      <button class="btn btn-primary" onclick="window.print()" title="Imprimir o guardar como PDF">🖨️ PDF</button>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="cv-sheet" id="cvContainer">
+      <div class="state-box">Conectando con Google Sheets...</div>
+    </main>
+  </div>
+
+  <script>
+    const SHEET_ID = "123E6fpxSv9S0ajl9WWD96-SPcpkna0vXVeLD3o-JdbY";
+    const GID = "673645410";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQrljLVH4DMIi4sK2WBACfR7Ph8MqPNd9a2v7KNX53hfHs3I1Wv_A_M6HSvkfOvyFNvZeyO1p_5IcuQ/pub?gid=673645410&single=true&output=csv";
+    const DEFAULT_PHOTO_URL = "https://drive.google.com/file/d/1RWtcqH3n6Vjo2_oc4XOV3RNhFByhKmm6/view?usp=sharing";
+    const CACHE_KEY = "cv_wilkins_jsonp_cache_v7";
+
+    let allRowsCache = [];
+    let mostrarTodo = false;
+
+    function extractYear(fechaStr) {
+      if (!fechaStr) return null;
+      const m = fechaStr.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) return parseInt(m[3], 10);
+      const y = fechaStr.match(/\b(19\d{2}|20\d{2})\b/);
+      return y ? parseInt(y[1], 10) : null;
+    }
+
+    function filtrarPorAnio(rows) {
+      if (mostrarTodo) return rows;
+      return rows.filter(r => {
+        const secNorm = normalizeSeccion(r.SECCION);
+        if (
+          !secNorm ||
+          secNorm === "DATOS GENERALES" ||
+          secNorm === "PERFIL PROFESIONAL" ||
+          secNorm === "EXPERIENCIA" ||
+          secNorm.includes("HABILIDADES")
+        ) {
+          return true;
+        }
+        const yFin = extractYear(r.FECHA_FINAL);
+        const yIni = extractYear(r.FECHA_INICIO);
+        const yearRef = yFin !== null ? yFin : yIni;
+        if (yearRef === null) return true;
+        return yearRef >= 2000;
+      });
+    }
+
+    function toggleVerTodo() {
+      mostrarTodo = !mostrarTodo;
+      const btn = document.getElementById("btnVerTodo");
+      if (btn) {
+        btn.classList.toggle("is-active", mostrarTodo);
+        btn.textContent = mostrarTodo ? "Desde 2000" : "Ver todo";
+        btn.title = mostrarTodo
+          ? "Ocultar registros anteriores al año 2000 (excepto Experiencia) y contraer cursos/seminarios"
+          : "Mostrar también registros anteriores al año 2000 y desplegar cursos/seminarios";
+      }
+      if (allRowsCache.length > 0) {
+        renderCV(filtrarPorAnio(allRowsCache));
+      }
+    }
+
+    // 1. Método JSONP nativo (evita bloqueo CORS en file:// sin usar proxies externos)
+    function fetchViaJSONP() {
+      return new Promise((resolve, reject) => {
+        const callbackName = "googleSheetCallback_" + Date.now();
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => {
+          limpiar();
+          reject(new Error("Tiempo de espera agotado en JSONP"));
+        }, 10000);
+
+        function limpiar() {
+          clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = function(response) {
+          limpiar();
+          try {
+            if (!response || response.status !== "ok" || !response.table) {
+              return reject(new Error("Respuesta inválida de Google Sheets"));
+            }
+            const cols = response.table.cols.map(c => (c.label || c.id || "").trim().toUpperCase());
+            const rows = response.table.rows.map(r => {
+              const obj = {};
+              cols.forEach((colName, idx) => {
+                const cell = r.c && r.c[idx];
+                let val = "";
+                if (cell) {
+                  if (cell.f !== undefined && cell.f !== null) val = String(cell.f);
+                  else if (cell.v !== undefined && cell.v !== null) val = String(cell.v);
+                }
+                if (colName) obj[colName] = val.trim();
+              });
+              return obj;
+            }).filter(row => Object.values(row).some(v => v !== ""));
+
+            resolve(rows);
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        script.onerror = () => {
+          limpiar();
+          reject(new Error("Error de red al cargar script JSONP"));
+        };
+
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&headers=1&tqx=out:json;responseHandler:${callbackName}&t=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    // 2. Método alternativo directo al CSV publicado (funciona en servidores http/https)
+    function parseCSV(text) {
+      const rows = [];
+      let currentRow = [], currentVal = "", inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i], nextChar = text[i + 1];
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') { currentVal += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          currentRow.push(currentVal); currentVal = "";
+        } else if ((char === '\r' || char === '\n') && !inQuotes) {
+          if (char === '\r' && nextChar === '\n') i++;
+          currentRow.push(currentVal);
+          if (currentRow.some(c => c.trim() !== "")) rows.push(currentRow);
+          currentRow = []; currentVal = "";
+        } else {
+          currentVal += char;
+        }
+      }
+      if (currentVal !== "" || currentRow.length > 0) {
+        currentRow.push(currentVal);
+        if (currentRow.some(c => c.trim() !== "")) rows.push(currentRow);
+      }
+      if (rows.length === 0) return [];
+      const headers = rows[0].map(h => h.trim().toUpperCase());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+        return obj;
+      });
+    }
+
+    async function fetchViaDirectCSV() {
+      const resp = await fetch(`${CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      return parseCSV(text);
+    }
+
+    const MESES_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    function formatFechaCV(fechaStr) {
+      if (!fechaStr) return "";
+      const s = fechaStr.trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) {
+        const mesIdx = parseInt(m[2], 10) - 1;
+        if (mesIdx >= 0 && mesIdx < 12) return `${MESES_ES[mesIdx]}-${m[3]}`;
+      }
+      return s;
+    }
+
+    function formatRangoFechas(inicio, fin, unirSiMismoMes = false) {
+      const f1 = formatFechaCV(inicio);
+      const f2 = formatFechaCV(fin);
+      if (f1 && f2) {
+        if (unirSiMismoMes && f1.toLowerCase() === f2.toLowerCase()) {
+          return f1;
+        }
+        return `${f1} / ${f2}`;
+      }
+      return f1 || f2 || "";
+    }
+
+    function parseDateSortValue(fechaStr) {
+      if (!fechaStr) return 0;
+      const m = fechaStr.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getTime();
+      const y = fechaStr.match(/(\d{4})/);
+      return y ? new Date(parseInt(y[1], 10), 0, 1).getTime() : 0;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderExpFunciones(rawText) {
+      if (!rawText) return "";
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let html = "", inList = false;
+
+      lines.forEach(line => {
+        const isBullet = line.startsWith("•") || line.startsWith("-") || line.startsWith("*");
+        if (isBullet) {
+          if (!inList) { html += `<ul class="cv-bullets">`; inList = true; }
+          const cleanText = line.replace(/^[•\-\*]\s*/, "");
+          const colonIdx = cleanText.indexOf(":");
+          if (colonIdx > 0 && colonIdx <= 95 && !cleanText.startsWith("Elaboración") && !cleanText.startsWith("Preparación")) {
+            html += `<li><span class="bullet-title">${escapeHTML(cleanText.slice(0, colonIdx + 1))}</span>${escapeHTML(cleanText.slice(colonIdx + 1))}</li>`;
+          } else {
+            html += `<li>${escapeHTML(cleanText)}</li>`;
+          }
+        } else {
+          if (inList) { html += `</ul>`; inList = false; }
+          html += `<div class="sub-heading">${escapeHTML(line)}</div>`;
+        }
+      });
+
+      if (inList) html += `</ul>`;
+      return html;
+    }
+
+    function renderListaHabilidades(items) {
+      const punteos = [];
+      items.forEach(item => {
+        const raw = (item.DATO2 || item.EXP_FUNCIONES || "").trim();
+        if (!raw) return;
+        raw
+          .split(/\r?\n|\s*•\s*/)
+          .map(line => line.replace(/^[•\-\*]\s*/, "").trim())
+          .filter(Boolean)
+          .forEach(line => punteos.push(line));
+      });
+      return punteos.map(p => `<li>${escapeHTML(p)}</li>`).join("");
+    }
+
+    function renderDocLink(url) {
+      if (!url || !url.trim().startsWith("http")) return "";
+      return `<a class="pdf-icon-link" href="${escapeHTML(url.trim())}" target="_blank" rel="noopener" title="Ver documento PDF de respaldo" aria-label="Ver documento PDF de respaldo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <path d="M9 15h6"/>
+          <path d="M9 11h2"/>
+        </svg>
+        <span>PDF</span>
+      </a>`;
+    }
+
+    function normalizeSeccion(sec) {
+      return (sec || "").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    function slugifySeccion(secKey) {
+      return "sec_" + normalizeSeccion(secKey).replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "").toLowerCase();
+    }
+
+    function getNavLabel(secKey, fallbackTitle) {
+      if (secKey === "PERFIL PROFESIONAL") return "PERFIL";
+      if (secKey === "EXPERIENCIA") return "EXPERIENCIA";
+      if (secKey === "FORMACION") return "FORMACION";
+      if (secKey.includes("FORMACION COMPLEMENTARIA")) return "FORM. COMPLEMENTARIA";
+      if (secKey.includes("CURSO") || secKey.includes("SEMINARIO")) return "CURSOS / SEMINARIOS";
+      if (secKey.includes("DESARROLLO DE SOFTWARE")) return "SOFTWARE";
+      if (secKey.includes("DOCENTE")) return "DOCENCIA";
+      if (secKey.includes("RECONOCIMIENTO")) return "RECONOCIMIENTOS";
+      if (secKey.includes("HABILIDADES")) return "HABILIDADES";
+      return fallbackTitle;
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function resolverUrlImagen(rawImg) {
+      if (!rawImg) return "";
+      const val = rawImg.trim();
+      if (!val) return "";
+
+      const driveMatch = val.match(/(?:\/file\/d\/|[?&]id=|\/d\/)([a-zA-Z0-9_-]{20,})/);
+      if (driveMatch && (val.includes("drive.google.com") || val.includes("googleusercontent.com"))) {
+        return `https://drive.google.com/thumbnail?sz=w1000&id=${driveMatch[1]}`;
+      }
+
+      return val;
+    }
+
+    function toggleSeccionCursos(btn, targetId, totalCount) {
+      const listEl = document.getElementById(targetId);
+      if (!listEl) return;
+      const isCollapsed = listEl.classList.toggle("is-collapsed");
+      btn.textContent = isCollapsed ? `VER TODOS (${totalCount})` : "OCULTAR";
+      btn.setAttribute("aria-expanded", String(!isCollapsed));
+    }
+
+    function renderCursoItem(item, esCursoOFormacion, esAgrupadoSinDato2 = false) {
+      const titulo = escapeHTML(item.DATO1);
+      const institucion = escapeHTML(item.DATO2);
+      const rango = formatRangoFechas(item.FECHA_INICIO, item.FECHA_FINAL, esCursoOFormacion);
+      const horas = item.HORAS ? `${escapeHTML(item.HORAS)} hrs.` : "";
+      const detalle = escapeHTML(item.EXP_FUNCIONES);
+      const pdfBadge = renderDocLink(item.ARCHIVO_WEB);
+
+      let liHtml = `<li>`;
+      if (esAgrupadoSinDato2) {
+        const inlineMeta = [rango, horas].filter(Boolean).join(" – ");
+        if (titulo) liHtml += `<span class="bullet-title">${titulo}</span>`;
+        if (inlineMeta) liHtml += `<span class="bullet-inline-meta">${titulo ? " – " : ""}${inlineMeta}</span>`;
+        if (pdfBadge) liHtml += pdfBadge;
+      } else {
+        const metaParts = [institucion, rango, horas].filter(Boolean).join(" – ");
+        if (esCursoOFormacion) {
+          if (titulo) liHtml += `<div class="bullet-title">${titulo}${pdfBadge}</div>`;
+          else if (pdfBadge) liHtml += `<div>${pdfBadge}</div>`;
+          if (metaParts) liHtml += `<span class="bullet-subline">${metaParts}</span>`;
+        } else {
+          if (titulo) liHtml += `<span class="bullet-title">${titulo}</span>${pdfBadge}`;
+          else liHtml += pdfBadge;
+          if (metaParts) liHtml += titulo ? ` – ${metaParts}` : metaParts;
+        }
+      }
+      if (detalle) liHtml += `<span class="bullet-subline">${detalle}</span>`;
+      liHtml += `</li>`;
+      return liHtml;
+    }
+
+    function renderCV(rows) {
+      const cvContainer = document.getElementById("cvContainer");
+      const sectionNav = document.getElementById("sectionNav");
+
+      if (!rows || rows.length === 0) {
+        cvContainer.innerHTML = `<div class="state-box">No se encontraron filas con datos en la hoja.</div>`;
+        if (sectionNav) sectionNav.innerHTML = "";
+        return;
+      }
+
+      const datosGen = rows.filter(r => normalizeSeccion(r.SECCION) === "DATOS GENERALES");
+      let nombreCompleto = "WILFREDO CARRILLO";
+      let tituloProfesional = "CONTADOR / AUDITOR";
+      let direccion = "", telefono = "", correo = "";
+      let fotoUrl = resolverUrlImagen(DEFAULT_PHOTO_URL);
+      const otrosDatosGen = [];
+
+      datosGen.forEach(row => {
+        const k = normalizeSeccion(row.DATO1);
+        const v = (row.DATO2 || row.EXP_FUNCIONES || "").trim();
+        const imgWeb = (row.IMAGEN_WEB || "").trim();
+
+        if (k === "FOTO") {
+          const customUrl = resolverUrlImagen(imgWeb || row.IMAGEN || "");
+          if (customUrl.startsWith("http")) fotoUrl = customUrl;
+          return;
+        }
+        if (imgWeb.startsWith("http")) {
+          fotoUrl = resolverUrlImagen(imgWeb);
+        }
+
+        if (k.includes("NOMBRE") && v) nombreCompleto = v;
+        else if ((k.includes("TITULO") || k.includes("CARGO") || k.includes("PROFESION") || k.includes("SUBTITULO")) && v) tituloProfesional = v;
+        else if (k.includes("DIRECCION") || k.includes("UBICACION") || k.includes("CIUDAD")) direccion = v || row.DATO1;
+        else if (k.includes("TELEFONO") || k.includes("CELULAR") || k.includes("MOVIL")) telefono = v || row.DATO1;
+        else if (k.includes("CORREO") || k.includes("EMAIL") || k.includes("MAIL")) correo = v || row.DATO1;
+        else if (row.DATO1 && v) otrosDatosGen.push({ label: row.DATO1, value: v });
+      });
+
+      let html = "";
+
+      if (nombreCompleto || tituloProfesional) {
+        const parts = nombreCompleto.trim().split(/\s+/);
+        html += `<header class="cv-header">`;
+        if (nombreCompleto) {
+          document.title = `CV - ${nombreCompleto}`;
+          html += `<h1 class="cv-name"><span class="first">${escapeHTML(parts[0] || "")}</span> <span class="last">${escapeHTML(parts.slice(1).join(" "))}</span></h1>`;
+        }
+        if (tituloProfesional) html += `<p class="cv-title">${escapeHTML(tituloProfesional)}</p>`;
+        html += `</header>`;
+      }
+
+      if (direccion || telefono || correo || fotoUrl || otrosDatosGen.length > 0) {
+        html += `<section class="top-profile-grid">`;
+        if (fotoUrl) {
+          html += `<div class="photo-box"><img src="${escapeHTML(fotoUrl)}" alt="Foto de perfil" onerror="this.parentElement.style.display='none'" /></div>`;
+        }
+        html += `<ul class="contact-list">`;
+        if (direccion) {
+          html += `<li><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span>${escapeHTML(direccion)}</span></li>`;
+        }
+        if (telefono) {
+          html += `<li><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg></span><span>${escapeHTML(telefono)}</span></li>`;
+        }
+        if (correo) {
+          html += `<li><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span><span>${escapeHTML(correo)}</span></li>`;
+        }
+        otrosDatosGen.forEach(item => {
+          html += `<li><strong>${escapeHTML(item.label)}:</strong>&nbsp;<span>${escapeHTML(item.value)}</span></li>`;
+        });
+        html += `</ul></section>`;
+      }
+
+      const ordenPreferido = [
+        "PERFIL PROFESIONAL",
+        "EXPERIENCIA",
+        "FORMACION",
+        "FORMACION COMPLEMENTARIA / ACTUALIZACION PROFESIONAL",
+        "CURSOS / SEMINARIOS",
+        "DESARROLLO DE SOFTWARE Y AUTOMATIZACION",
+        "EXPERIENCIA DOCENTE",
+        "RECONOCIMIENTOS Y DISTINCIONES INSTITUCIONALES",
+        "HABILIDADES TECNICAS",
+        "HABILIDADES BLANDAS"
+      ];
+
+      const grupos = new Map();
+      rows.forEach(r => {
+        const secRaw = (r.SECCION || "").trim();
+        const secNorm = normalizeSeccion(secRaw);
+        if (!secNorm || secNorm === "DATOS GENERALES") return;
+        if (!grupos.has(secNorm)) grupos.set(secNorm, { title: secRaw.toUpperCase(), items: [] });
+        grupos.get(secNorm).items.push(r);
+      });
+
+      const sortedKeys = Array.from(grupos.keys()).sort((a, b) => {
+        const ia = ordenPreferido.indexOf(a), ib = ordenPreferido.indexOf(b);
+        if (ia === -1 && ib === -1) return 0;
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+
+      let collapsibleCounter = 0;
+      const navItems = [];
+
+      sortedKeys.forEach(secKey => {
+        const group = grupos.get(secKey);
+        const items = group.items;
+        const secId = slugifySeccion(secKey);
+
+        if (secKey === "PERFIL PROFESIONAL") {
+          html += `<section id="${secId}" class="cv-section"><h2 class="section-heading"><span>${escapeHTML(group.title)}</span></h2>`;
+          items.forEach(item => {
+            const texto = [item.DATO1, item.DATO2, item.EXP_FUNCIONES].filter(Boolean).join("\n");
+            texto.split(/\r?\n/).filter(Boolean).forEach(p => {
+              html += `<p class="profile-paragraph">${escapeHTML(p)}</p>`;
+            });
+          });
+          html += `</section>`;
+          navItems.push({ id: secId, label: getNavLabel(secKey, group.title), title: group.title });
+          return;
+        }
+
+        if (secKey === "EXPERIENCIA") {
+          const sortedExp = [...items].sort((a, b) =>
+            parseDateSortValue(b.FECHA_FINAL || b.FECHA_INICIO) - parseDateSortValue(a.FECHA_FINAL || a.FECHA_INICIO)
+          );
+
+          // Agrupar cargos por empleador (DATO1 normalizado)
+          const empleadoresMap = new Map();
+          sortedExp.forEach(item => {
+            const rawOrg = (item.DATO1 || "").trim();
+            const orgKey = normalizeSeccion(rawOrg).replace(/\s+/g, " ") || "__SIN_EMPLEADOR__";
+            if (!empleadoresMap.has(orgKey)) {
+              empleadoresMap.set(orgKey, {
+                nombre: rawOrg,
+                cargos: []
+              });
+            }
+            empleadoresMap.get(orgKey).cargos.push(item);
+          });
+
+          html += `<section id="${secId}" class="cv-section"><h2 class="section-heading"><span>${escapeHTML(group.title)}</span></h2>`;
+          empleadoresMap.forEach(empGroup => {
+            html += `<div class="entry-block">`;
+            if (empGroup.nombre) {
+              html += `<div class="entry-org">${escapeHTML(empGroup.nombre)}</div>`;
+            }
+            empGroup.cargos.forEach(item => {
+              const cargo = escapeHTML(item.DATO2);
+              const rango = formatRangoFechas(item.FECHA_INICIO, item.FECHA_FINAL, false);
+              const pdfBadge = renderDocLink(item.ARCHIVO_WEB);
+              html += `<div class="entry-role-item">`;
+              if (cargo || rango || pdfBadge) {
+                html += `<div class="entry-role-line">`;
+                if (cargo) html += `<span class="entry-role">${cargo}</span>`;
+                if (cargo && rango) html += ` - `;
+                if (rango) html += `<span class="entry-dates">${escapeHTML(rango)}</span>`;
+                if (pdfBadge) html += pdfBadge;
+                html += `</div>`;
+              }
+              html += renderExpFunciones(item.EXP_FUNCIONES);
+              html += `</div>`;
+            });
+            html += `</div>`;
+          });
+          html += `</section>`;
+          navItems.push({ id: secId, label: getNavLabel(secKey, group.title), title: group.title });
+          return;
+        }
+
+        if (secKey.includes("HABILIDADES")) {
+          const tecnicas = items.filter(i => normalizeSeccion(i.DATO1).includes("TECNICA"));
+          const blandas = items.filter(i => normalizeSeccion(i.DATO1).includes("BLANDA"));
+          if (tecnicas.length > 0 || blandas.length > 0) {
+            html += `<section id="${secId}" class="skills-stack">`;
+            if (tecnicas.length > 0) {
+              html += `<div><h2 class="section-heading"><span>HABILIDADES TECNICAS</span></h2><ul class="cv-bullets level-1">${renderListaHabilidades(tecnicas)}</ul></div>`;
+            }
+            if (blandas.length > 0) {
+              html += `<div><h2 class="section-heading"><span>HABILIDADES BLANDAS</span></h2><ul class="cv-bullets level-1">${renderListaHabilidades(blandas)}</ul></div>`;
+            }
+            html += `</section>`;
+            navItems.push({ id: secId, label: getNavLabel(secKey, group.title), title: group.title });
+            return;
+          }
+        }
+
+        // Agrupación especial para FORMACION COMPLEMENTARIA / ACTUALIZACION PROFESIONAL
+        // Orden: 1. IMPUESTOS NACIONALES, 2. IBNORCA, 3. ALINVEST, 4. ACTUALIZACION CONTABLE Y OTROS, 5. UNITAR
+        if (secKey.includes("FORMACION COMPLEMENTARIA")) {
+          const sortedItems = [...items].sort((a, b) =>
+            parseDateSortValue(b.FECHA_FINAL || b.FECHA_INICIO) - parseDateSortValue(a.FECHA_FINAL || a.FECHA_INICIO)
+          );
+
+          const grupoImpuestos = {
+            titulo: "IMPUESTOS NACIONALES - JORNADAS DE CAPACITACION EN MATERIA TRIBUTARIA",
+            items: [],
+            test: txt => txt.includes("IMPUESTOS NACIONALES") || /\bSIN\b/.test(txt) || txt.includes("SERVICIO DE IMPUESTOS")
+          };
+          const grupoIbnorca = {
+            titulo: "IBNORCA - ESPECIALISTA EN SISTEMAS DE GESTION DE LA CALIDAD NB/ISO 9001:2008",
+            items: [],
+            test: txt => txt.includes("IBNORCA")
+          };
+          const grupoAlinvest = {
+            titulo: "FORMACION ESPECIALIZADA EN EL PROGRAMA ALINVEST",
+            items: [],
+            test: txt => /AL[-\s]?INVEST/.test(txt)
+          };
+          const grupoUnitar = {
+            titulo: "UNITAR - United Nations",
+            items: [],
+            test: txt => txt.includes("UNITAR") || txt.includes("NNUU") || txt.includes("NACIONES UNIDAS") || txt.includes("UNITED NATIONS")
+          };
+          const grupoOtros = {
+            titulo: "ACTUALIZACION CONTABLE Y OTROS",
+            items: []
+          };
+
+          sortedItems.forEach(item => {
+            const textoBusqueda = normalizeSeccion([item.DATO2, item.DATO1, item.EXP_FUNCIONES].filter(Boolean).join(" "));
+            if (grupoImpuestos.test(textoBusqueda)) grupoImpuestos.items.push(item);
+            else if (grupoIbnorca.test(textoBusqueda)) grupoIbnorca.items.push(item);
+            else if (grupoAlinvest.test(textoBusqueda)) grupoAlinvest.items.push(item);
+            else if (grupoUnitar.test(textoBusqueda)) grupoUnitar.items.push(item);
+            else grupoOtros.items.push(item);
+          });
+
+          html += `<section id="${secId}" class="cv-section">`;
+          html += `<h2 class="section-heading"><span>${escapeHTML(group.title)}</span></h2>`;
+
+          const renderSubgrupo = (subgrupo, esAgrupadoSinDato2) => {
+            if (subgrupo.items.length === 0) return;
+            html += `<div class="group-subtitle">${escapeHTML(subgrupo.titulo)}</div>`;
+            html += `<ul class="cv-bullets level-1">`;
+            subgrupo.items.forEach(item => {
+              html += renderCursoItem(item, true, esAgrupadoSinDato2);
+            });
+            html += `</ul>`;
+          };
+
+          // 1. IMPUESTOS NACIONALES
+          renderSubgrupo(grupoImpuestos, true);
+
+          // 2. IBNORCA
+          renderSubgrupo(grupoIbnorca, true);
+
+          // 3. ALINVEST
+          renderSubgrupo(grupoAlinvest, true);
+
+          // 4. ACTUALIZACION CONTABLE Y OTROS (no agrupados)
+          renderSubgrupo(grupoOtros, false);
+
+          // 5. UNITAR
+          renderSubgrupo(grupoUnitar, true);
+
+          html += `</section>`;
+          navItems.push({ id: secId, label: getNavLabel(secKey, group.title), title: group.title });
+          return;
+        }
+
+        const esCursoOSeminario = secKey.includes("CURSO") || secKey.includes("SEMINARIO");
+        const esSeparadoEnDosFilas = esCursoOSeminario || secKey.includes("FORMACION") || secKey.includes("RECONOCIMIENTO");
+        const sortedItems = [...items].sort((a, b) => {
+          if (secKey === "FORMACION") {
+            const esDiplomadoA = normalizeSeccion([a.DATO1, a.DATO2, a.EXP_FUNCIONES].join(" ")).includes("DIPLOMADO");
+            const esDiplomadoB = normalizeSeccion([b.DATO1, b.DATO2, b.EXP_FUNCIONES].join(" ")).includes("DIPLOMADO");
+            if (esDiplomadoA !== esDiplomadoB) return esDiplomadoA ? 1 : -1;
+          }
+          return parseDateSortValue(b.FECHA_FINAL || b.FECHA_INICIO) - parseDateSortValue(a.FECHA_FINAL || a.FECHA_INICIO);
+        });
+
+        const listId = `collapsible_sec_${++collapsibleCounter}`;
+        const estaColapsado = esCursoOSeminario && !mostrarTodo;
+        const toggleBtnHtml = esCursoOSeminario
+          ? `<button type="button" class="btn-toggle-section" aria-expanded="${String(!estaColapsado)}" aria-controls="${listId}" onclick="toggleSeccionCursos(this, '${listId}', ${sortedItems.length})">${estaColapsado ? `VER TODOS (${sortedItems.length})` : "OCULTAR"}</button>`
+          : "";
+
+        html += `<section id="${secId}" class="cv-section">`;
+        html += `<h2 class="section-heading"><span>${escapeHTML(group.title)}</span>${toggleBtnHtml}</h2>`;
+        html += `<ul id="${listId}" class="cv-bullets level-1${esCursoOSeminario ? " section-collapsible" : ""}${estaColapsado ? " is-collapsed" : ""}">`;
+
+        sortedItems.forEach(item => {
+          html += renderCursoItem(item, esSeparadoEnDosFilas, false);
+        });
+        html += `</ul></section>`;
+        navItems.push({ id: secId, label: getNavLabel(secKey, group.title), title: group.title });
+      });
+
+      cvContainer.innerHTML = html;
+
+      if (sectionNav) {
+        sectionNav.innerHTML = navItems.map(n =>
+          `<button type="button" class="nav-btn" title="Ir a ${escapeHTML(n.title)}" onclick="scrollToSection('${n.id}')">${escapeHTML(n.label)}</button>`
+        ).join("");
+      }
+    }
+
+    async function cargarDesdeSheet(forceRefresh = false) {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached && !forceRefresh) {
+        try {
+          allRowsCache = JSON.parse(cached);
+          renderCV(filtrarPorAnio(allRowsCache));
+        } catch (e) {}
+      }
+
+      try {
+        let rows = [];
+        try {
+          rows = await fetchViaJSONP();
+        } catch (jsonpErr) {
+          rows = await fetchViaDirectCSV();
+        }
+
+        if (rows && rows.length > 0) {
+          allRowsCache = rows;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(rows));
+          renderCV(filtrarPorAnio(allRowsCache));
+        } else {
+          throw new Error("No se recibieron registros de la hoja");
+        }
+      } catch (err) {
+        if (!cached) {
+          document.getElementById("cvContainer").innerHTML = `
+            <div class="state-box error">
+              <strong>No se pudo leer la hoja de Google Sheets.</strong><br><br>
+              1. Verifica que tengas conexión a internet.<br>
+              2. Asegúrate de que la hoja <code>DATOS</code> tenga activado <strong>Cualquier persona con el enlace puede ver</strong> o <strong>Publicar en la web</strong>.<br>
+              <em>Detalle técnico: ${escapeHTML(err.message)}</em>
+            </div>`;
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => cargarDesdeSheet(false));
+  </script>
+</body>
+</html>
